@@ -40,15 +40,44 @@ SpamClassificationSystem/
 │
 └── Exceptions/
     └── Exceptions.cs
-   ```
+```
+
 
 ## project clases and interface
-class Email
-class Validator
-class Exeptions
-class Calculator
-class Report
-class HandlingFile
-class Pipline
-interface Readbol
+class MetaObject \
+class Validator \
+class Exeptions \
+class Calculator \
+class Report \
+class HandlingFile \
+class Pipline \
+interface Readbol \
 interface Writebol
+
+## detail structur classses and interface
+### interface IReder
+public String ReadData(string path)
+### interface IWriter
+public String WriteData(string path)
+
+### class HndlineFile
+inherits:\
+interface Read\
+interface Write\
+\
+methods:\
+public String ReadData(string path)\
+public String WriteData(string path)
+
+### class MetaObject
+constractor:\
+List string DataList\
+\
+method:
+public List dictonary DataObject
+
+### Calculator
+Method:\
+public string exucute() \
+private string Result() \
+private int CalculateResulte(string order, string answer)
