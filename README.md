@@ -43,12 +43,12 @@ SpamClassificationSystem/
    ```
 
 ## project clases and interface
-class Email
-class Validator
-class Exeptions
-class Calculator
-class Report
-class HandlingFile
-class Pipline
-interface Readbol
+class Email\
+class Validator\
+class Exeptions\
+class Calculator\
+class Report\
+class HandlingFile\
+class Pipline\
+interface Readbol\
 interface Writebol
