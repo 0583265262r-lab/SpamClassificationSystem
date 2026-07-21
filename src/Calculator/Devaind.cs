@@ -1,4 +1,6 @@
 using System;
+using System.Collections.Generic;
+
 namespace SpamClassificationSystem.src.Calculator
 {
     class Devaind
@@ -9,31 +11,43 @@ namespace SpamClassificationSystem.src.Calculator
         {
             _allData = allData;
         }
-        public (List<Dictionary<string , string>>, string[]) excute()
+
+        public (List<Dictionary<string, string>> Rows, string[] Headers) excute()
         {
-            List<Dictionary<string,string>> newData = Data();
-            string[] Header = _allData[0].Split(',');
-            return (newData, Header);
+            string[] headers = _allData[0].Split(',');
+            List<Dictionary<string, string>> newData = Data(headers);
+            return (newData, headers);
         }
-        private List<Dictionary<string, string>> Data()
+
+        private List<Dictionary<string, string>> Data(string[] headers)
         {
-            List<Dictionary<string, string>> NewData = new List<Dictionary<string, string>>();
-            string[] Header = _allData[0].Split(',');
+            List<Dictionary<string, string>> newData = new List<Dictionary<string, string>>();
+
             for (int indexer = 1; indexer < _allData.Length; indexer++)
             {
-                NewData.Add(DictData(Header[indexer - 1], _allData[indexer])); 
+                newData.Add(DictData(headers, _allData[indexer]));
             }
-            return NewData;
-        }
-        private Dictionary<string, string> DictData(string header, string lineData)
-        {
-            Dictionary<string, string> data = new();
 
-            foreach (var item in lineData.Split(","))
+            return newData;
+        }
+
+        private Dictionary<string, string> DictData(string[] headers, string lineData)
+        {
+            Dictionary<string, string> row = new Dictionary<string, string>();
+            string[] values = lineData.Split(',');
+
+            if (values.Length != headers.Length)
             {
-                data[header] = item;
+                throw new FormatException(
+                    $"Row has {values.Length} value(s) but {headers.Length} were expected: '{lineData}'");
             }
-            return data;
+
+            for (int i = 0; i < headers.Length; i++)
+            {
+                row[headers[i].Trim()] = values[i].Trim();
+            }
+
+            return row;
         }
     }
 }

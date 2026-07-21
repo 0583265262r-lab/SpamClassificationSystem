@@ -6,7 +6,7 @@ using SpamClassificationSystem.src.Models;
 
 namespace SpamClassificationSystem.src.Traning
 {
-    public class Traning : ITrainer
+    public class Trainer : ITrainer
     {
         public NaiveBayesModel Train(string[] headers, List<Dictionary<string, string>> rows)
         {

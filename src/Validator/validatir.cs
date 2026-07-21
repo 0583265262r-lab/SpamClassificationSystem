@@ -20,13 +20,14 @@ namespace SpamClassificationSystem.src.Validator
 
                 bool hasEmpty = values.Any(x => string.IsNullOrWhiteSpace(x));
 
-                if (values.Length == DataLength && !hasEmpty)
+                if (!hasEmpty)
                 {
                     ValidRow.Add(row);
                 }
                 
             }
             string[] ValidData = ValidRow.ToArray();
+            Console.WriteLine(ValidData[0]);
             return ValidData;
 
         }
