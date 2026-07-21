@@ -35,8 +35,8 @@ SpamClassificationSystem/
 ├── Interfaces/
 │   └── Interfaces.cs
 │
-├── Email/
-│   └── Email.cs
+├── MetaObject/
+│   └── MetaObject.cs
 │
 └── Exceptions/
     └── Exceptions.cs
@@ -44,7 +44,6 @@ SpamClassificationSystem/
 
 
 ## project clases and interface
-<<<<<<< HEAD
 class MetaObject \
 class Validator \
 class Exeptions \
@@ -79,7 +78,8 @@ public List dictonary DataObject
 
 ### Calculator
 Method:\
-public string exucute() \
+public string exucute(List <string> allData) \
+private List Dictionary Data() \
 private string Result() \
 private int CalculateResulte(string order, string answer)
 
