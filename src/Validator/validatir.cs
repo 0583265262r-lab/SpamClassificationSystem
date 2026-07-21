@@ -16,14 +16,21 @@ namespace SpamClassificationSystem.src.Validator
 
             foreach (string row in _allData.Skip(1))
             {
-                bool hasEmpty = row.Any(x => string.IsNullOrWhiteSpace(x));
+                string[] values = row.Split(',');
 
-                if (row.Length != DataLength && !hasEmpty)
-                    ValidRow.Add(row);  
+                bool hasEmpty = values.Any(x => string.IsNullOrWhiteSpace(x));
+
+                if (values.Length == DataLength && !hasEmpty)
+                {
+                    ValidRow.Add(row);
+                }
                 
             }
             string[] ValidData = ValidRow.ToArray();
             return ValidData;
+
         }
+            
+        
     }
 }
