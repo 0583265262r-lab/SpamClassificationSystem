@@ -44,6 +44,7 @@ SpamClassificationSystem/
 
 
 ## project clases and interface
+<<<<<<< HEAD
 class MetaObject \
 class Validator \
 class Exeptions \
@@ -81,3 +82,4 @@ Method:\
 public string exucute() \
 private string Result() \
 private int CalculateResulte(string order, string answer)
+
