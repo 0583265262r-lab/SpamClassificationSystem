@@ -20,7 +20,6 @@ namespace SpamClassificationSystem.src.Cli
                 var sample = ReadSampleFromUser(featureColumns);
                 if (sample == null)
                 {
-                    // שורה ריקה הוזנה עבור המאפיין הראשון - יציאה מסודרת.
                     break;
                 }
 
@@ -30,11 +29,6 @@ namespace SpamClassificationSystem.src.Cli
             }
         }
 
-        /// <summary>
-        /// קורא מהמשתמש ערך עבור כל אחד ממאפייני הדגימה, לפי הסדר.
-        /// מחזיר null אם המשתמש הזין שורה ריקה (או EOF) עבור המאפיין הראשון -
-        /// זהו אות היציאה של מצב האינטראקטיבי לפי המפרט.
-        /// </summary>
         private static Dictionary<string, string>? ReadSampleFromUser(List<string> featureColumns)
         {
             var sample = new Dictionary<string, string>();
@@ -44,13 +38,14 @@ namespace SpamClassificationSystem.src.Cli
                 var feature = featureColumns[i];
                 Console.Write($"{feature}: ");
                 var input = Console.ReadLine();
-
-                bool isFirstFeature = i == 0;
-                if (isFirstFeature && string.IsNullOrWhiteSpace(input))
+                
+               
+                //bool isFirstFeature = i == 0;
+                if ( string.IsNullOrWhiteSpace(input))
                 {
                     return null;
                 }
-
+                input = char.ToUpper(input[0]) + input[1..];
                 sample[feature] = input?.Trim() ?? string.Empty;
             }
 
