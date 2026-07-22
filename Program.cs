@@ -13,7 +13,7 @@ namespace SpamClassificationSystem
 
         public static void Main(string[] args)
         {
-            // הרכבת הרכיבים הקונקרטיים מול הממשקים שלהם.
+            
             INreadable csvReader = new CsvReader();
             ICsvWriter csvWriter = new CsvWriter();
             ITrainer trainer = new NaiveBayesTrainer();
@@ -22,7 +22,7 @@ namespace SpamClassificationSystem
             IInteractiveRunner interactiveRunner = new InteractiveRunner(predictor);
             IBatchRunner batchRunner = new BatchRunner(predictor, csvWriter);
 
-            // רשימת מצבי ההפעלה הנתמכים. הוספת מצב חדש = שורה נוספת כאן.
+            
             var modes = new List<IAppMode>
         {
             new InteractiveMode(modelBuilder, interactiveRunner),
@@ -43,8 +43,7 @@ namespace SpamClassificationSystem
             }
             catch (Exception ex)
             {
-                // תפיסה מרכזית אחת לכל שגיאה בלתי צפויה (קובץ חסר, קובץ פגום
-                // וכו') - האפליקציה לעולם לא תקרוס עם stack trace גולמי.
+                
                 Console.Error.WriteLine($"Error: {ex.Message}");
                 Environment.Exit(1);
             }
@@ -52,9 +51,9 @@ namespace SpamClassificationSystem
 
         private static void PrintUsage()
         {
-            Console.WriteLine("שימוש:");
-            Console.WriteLine("  מצב אינטראקטיבי: SpamClassificationSystem <train.csv>");
-            Console.WriteLine("  מצב אצווה:       SpamClassificationSystem <train.csv> <input.csv>");
+            Console.WriteLine("Use:");
+            Console.WriteLine("Interactive mode: SpamClassificationSystem <train.csv>");
+            Console.WriteLine("Batch mode: SpamClassificationSystem <train.csv> <input.csv>");
         }
     }
 }
