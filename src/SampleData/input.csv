@@ -1,0 +1,6 @@
+HasLinkWord,HasMoneyWord,SenderKnown,MessageLength
+Yes,Yes,No,Short
+No,No,Yes,Long
+Yes,No,Yes,Short
+No,Yes,No,Long
+No,No,Yes,Short

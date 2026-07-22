@@ -1,0 +1,37 @@
+using SpamClassificationSystem.src.Cli;
+using SpamClassificationSystem.src.data;
+using SpamClassificationSystem.src.Interfaces;
+using SpamClassificationSystem.src.Models;
+using SpamClassificationSystem.src.Pipline;
+using SpamClassificationSystem.src.Prediction;
+using SpamClassificationSystem.src.Traning;
+using System;
+
+namespace SpamClassificationSystem.src.Cli
+{
+    public class BatchMode : IAppMode
+    {
+        private const string OutputFileName = "predictions.csv";
+
+        private readonly IModelBuilder _modelBuilder;
+        private readonly INreadable _csvReader;
+        private readonly IBatchRunner _batchRunner;
+
+        public BatchMode(IModelBuilder modelBuilder, INreadable csvReader, IBatchRunner batchRunner)
+        {
+            _modelBuilder = modelBuilder;
+            _csvReader = csvReader;
+            _batchRunner = batchRunner;
+        }
+
+        public bool CanHandle(string[] args) => args.Length == 2;
+
+        public void Run(string[] args)
+        {
+            var (model, featureColumns) = _modelBuilder.Build(args[0]);
+            var (inputRows, _) = CsvRowLoader.Load(_csvReader, args[1]);
+            _batchRunner.Run(model, featureColumns, inputRows, OutputFileName);
+        }
+    }
+
+}
