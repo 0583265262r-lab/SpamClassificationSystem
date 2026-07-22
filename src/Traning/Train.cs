@@ -6,7 +6,7 @@ using SpamClassificationSystem.src.Models;
 
 namespace SpamClassificationSystem.src.Traning
 {
-    public class Trainer : ITrainer
+    public class NaiveBayesTrainer : ITrainer
     {
         public NaiveBayesModel Train(string[] headers, List<Dictionary<string, string>> rows)
         {
@@ -14,7 +14,7 @@ namespace SpamClassificationSystem.src.Traning
             var targetColumn = rows[0].Keys.Last();
             List<string> featureColumns = new List<string>();
             foreach (string feature in headers)
-                { featureColumns.Add(feature);}
+            { featureColumns.Add(feature); }
             var labels = rows.Select(r => r[targetColumn]).Distinct().ToList();
             var priors = CalculatePriors(rows, targetColumn, labels);
             var conditional = CalculateConditional(rows, targetColumn, featureColumns, labels);
@@ -27,16 +27,16 @@ namespace SpamClassificationSystem.src.Traning
                 string targetColumn,
                 List<string> labels)
         {
-                int n = rows.Count;
-                var priors = new Dictionary<string, double>();
+            int n = rows.Count;
+            var priors = new Dictionary<string, double>();
 
-                foreach (var label in labels)
-                {
-                    int count = rows.Count(r => r[targetColumn] == label);
-                    priors[label] = (double)count / n;
-                }
+            foreach (var label in labels)
+            {
+                int count = rows.Count(r => r[targetColumn] == label);
+                priors[label] = (double)count / n;
+            }
 
-                return priors;
+            return priors;
         }
         private static Dictionary<(string, string, string), double> CalculateConditional(
         List<Dictionary<string, string>> rows,

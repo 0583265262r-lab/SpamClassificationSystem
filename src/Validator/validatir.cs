@@ -27,7 +27,7 @@ namespace SpamClassificationSystem.src.Validator
                 
             }
             string[] ValidData = ValidRow.ToArray();
-            Console.WriteLine(ValidData[0]);
+            //Console.WriteLine(ValidData[0]);
             return ValidData;
 
         }

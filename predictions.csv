@@ -1,0 +1,6 @@
+HasLinkWord,HasMoneyWord,SenderKnown,MessageLength,Prediction
+Yes,Yes,No,Short,Spam
+No,No,Yes,Long,NotSpam
+Yes,No,Yes,Short,NotSpam
+No,Yes,No,Long,Spam
+No,No,Yes,Short,NotSpam

@@ -17,7 +17,7 @@ namespace SpamClassificationSystem.src.data
             try
             {
                lines = File.ReadAllLines(path);
-                Console.WriteLine(lines[0]);
+                //Console.WriteLine(lines[0]);
             }
             catch (Exception ex)
             {
@@ -27,7 +27,7 @@ namespace SpamClassificationSystem.src.data
             {
                 throw new ArgumentException("");
             }
-            Console.WriteLine(lines[0]);
+            //Console.WriteLine(lines[0]);
             return lines;
         }
         

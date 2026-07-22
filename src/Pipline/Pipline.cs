@@ -19,18 +19,18 @@ namespace SpamClassificationSystem.src.Pipline
         {
 
             Devaind cal = new Devaind(ReadFile(_path));
-            var (list,arry) = cal.excute();
-            Trainer trainer = new Trainer();
+            var (list, arry) = cal.excute();
+            NaiveBayesTrainer trainer = new NaiveBayesTrainer();
             trainer.Train(arry, list);
         }
         private string[] ReadFile(string filename)
         {
             string[] allData = rf.LoadFile(filename);
 
-            
+
             CsvValidator cv = new CsvValidator(allData);
             string[] ValidData = cv.CleanRows();
-            Console.WriteLine(ValidData[0]);
+            //Console.WriteLine(ValidData[0]);
 
             return ValidData;
         }
